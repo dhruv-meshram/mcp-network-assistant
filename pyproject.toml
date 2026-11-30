@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "intelligent-network-assistant-v2"
+name = "mcp-network-assistant"
 version = "0.1.0"
-description = "Intelligent Network Configuration Assistant v2"
+description = "Natural-language Wi-Fi router management over MCP with role-based policy enforcement"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [

@@ -5,7 +5,7 @@
 #   ns a 192.168.50.20 / ns b .21 -- ns air (isolated bridge) -- ns pi: ap0 .1, wlan0 -- ns wan "internet"
 # No ina_filter table is pre-loaded: INA's own block_client must install it.
 set -u
-REPO=$(cd "$(dirname "$0")/../../.." && pwd)        # directory containing inav2/
+REPO=$(cd "$(dirname "$0")/../.." && pwd)           # repository root (holds the inav2/ shim)
 S=$(mktemp -d)
 mount -t tmpfs none /run && mkdir -p /run/netns
 for n in air pi a b wan; do ip netns add $n; done
@@ -31,7 +31,7 @@ X wan ip link set lo up; X wan ip addr add 10.0.0.1/24 dev up0; X wan ip link se
 X wan ip addr add 198.51.100.1/32 dev lo
 X pi sysctl -qw net.ipv4.ip_forward=1; X pi sysctl -qw net.ipv4.conf.ap0.proxy_arp_pvlan=1
 # NAT exactly as shipped (config/nftables/nftables.conf), minus the include of the filter table.
-grep -v '^include' "$REPO/inav2/config/nftables/nftables.conf" | X pi nft -f -
+grep -v '^include' "$REPO/config/nftables/nftables.conf" | X pi nft -f -
 # --- NO ina_filter table loaded: INA must install it itself (fix #1) ---
 svc() { X pi env INA_COMMAND_LOG="$S/e2e_cmd.jsonl" python3 -c "
 import sys; sys.path.insert(0, '$REPO')

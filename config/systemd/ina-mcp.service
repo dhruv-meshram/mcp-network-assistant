@@ -8,7 +8,7 @@ Requires=ina-ap-interface.service
 Type=simple
 User=ina
 Group=ina
-WorkingDirectory=/opt/ina/inav2/code
+WorkingDirectory=/opt/ina/inav2
 # Roles come from per-person grants in /etc/ina/grants.json (ina-netctl roles ...),
 # re-read on change. Optional legacy shared-role hashes may live in mcp.env.
 EnvironmentFile=-/etc/ina/mcp.env

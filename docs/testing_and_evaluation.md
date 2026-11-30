@@ -117,7 +117,7 @@ These benchmarks represent empirical data recorded during physical testing on th
 To validate packet filtering and access control against a genuine Linux kernel without requiring physical hardware or root privileges, INA v2 provides a private namespace test rig:
 
 ```bash
-cd code
+cd mcp-network-assistant
 INA_RUN_LAB=1 python3 -m unittest inav2.tests.unit.test_router_config
 # Or directly via unshare:
 unshare -r -n -m sh tests/lab/ina_block_lab.sh
@@ -140,9 +140,9 @@ unshare -r -n -m sh tests/lab/ina_block_lab.sh
 
 The automated test suite contains **342 tests**:
 ```bash
-python3 code/tests/run_all_tests.py
+python3 tests/run_all_tests.py
 # Or standard discovery:
-cd code && python3 -m unittest discover tests/unit
+python3 -m unittest discover tests/unit
 ```
 
 ### Execution Results:
@@ -160,12 +160,12 @@ SUCCESS: Ran 342 tests cleanly.
 
 ---
 
-## 5. Assistant Evaluation Benchmark (`code/eval/`)
+## 5. Assistant Evaluation Benchmark (`eval/`)
 
 The evaluation harness rigorously benchmarks intent parsing, parameter extraction, clarification handling, and adversarial injection defenses:
 
 ```bash
-cd code && python3 -m eval.run_eval
+python3 -m eval.run_eval
 ```
 
 ### Summary of Benchmark Results

@@ -9,7 +9,7 @@ This document provides a comprehensive technical reference for the software arch
 The implementation follows a strict separation of concerns across five core packages:
 
 ```text
-code/
+mcp-network-assistant/
 ├── assistant/    # Control Plane: Operator CLI, prompt orchestration, LLM backends & fallback parser
 ├── mcp_server/   # Data Plane: FastMCP server, typed Pydantic schemas, Streamable HTTP & TLS transport
 ├── network/      # Data Plane: Kernel enforcement (nftables, tc, hostapd), verification & privileged helper
@@ -25,7 +25,7 @@ code/
 
 ---
 
-## 2. Operator Assistant (`code/assistant/`)
+## 2. Operator Assistant (`assistant/`)
 
 The assistant enables conversational network administration while defending against prompt injections, parameter hallucinations, and accidental misconfigurations.
 
@@ -41,7 +41,7 @@ The assistant enables conversational network administration while defending agai
 - **`transport.py`:** Handles communication with the MCP server:
   - `McpTransport`: Connects to the Raspberry Pi over Streamable HTTP with TLS, presenting the bearer role token. Also supports stdio subprocess spawning for local development.
   - `MockTransport`: In-memory mock server for offline unit tests and evaluation benchmarks.
-- **`logger.py`:** Request and session audit logger recording every conversational query, parsed intent, tool execution result, and latency to human-readable `code/logs/requests.log` and structured `code/logs/requests.jsonl`.
+- **`logger.py`:** Request and session audit logger recording every conversational query, parsed intent, tool execution result, and latency to human-readable `logs/requests.log` and structured `logs/requests.jsonl`.
 - **`client.py`:** Main user interface and CLI orchestration loop (`python -m assistant`).
 
 ### 2.2 Intent & Clarification Flow
@@ -50,7 +50,7 @@ The assistant enables conversational network administration while defending agai
 
 ---
 
-## 3. MCP Server Architecture (`code/mcp_server/`)
+## 3. MCP Server Architecture (`mcp_server/`)
 
 The MCP server runs on the Raspberry Pi 5 as a systemd service (`ina-mcp.service`) under the unprivileged service user `ina`.
 
@@ -151,7 +151,7 @@ flowchart LR
 
 ---
 
-## 5. Linux Network Enforcement Primitives (`code/network/`)
+## 5. Linux Network Enforcement Primitives (`network/`)
 
 ### 5.1 Access Control (`access_control.py`)
 Directs `nftables` via standard CLI commands:
@@ -179,7 +179,7 @@ Interacts with the `hostapd` control socket at `/run/hostapd/ap0`:
 
 ---
 
-## 6. Policy Engine & Authorization (`code/policy/`)
+## 6. Policy Engine & Authorization (`policy/`)
 
 Authoritative evaluation occurs on the router before any privileged helper is invoked.
 
@@ -203,7 +203,7 @@ The engine evaluates requests and emits standardized decisions:
 
 ---
 
-## 7. Verification & Atomic Rollback (`code/network/verification.py`, `service.py`)
+## 7. Verification & Atomic Rollback (`network/verification.py`, `service.py`)
 
 Every mutation follows an atomic lifecycle:
 

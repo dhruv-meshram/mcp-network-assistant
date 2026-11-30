@@ -32,8 +32,8 @@ sudo systemctl unmask hostapd
 
 # Create INA directory and clone repository
 sudo install -d -o root -g root -m 0755 /opt/ina
-sudo git clone https://github.com/vedantb7/inav2.git /opt/ina/inav2
-cd /opt/ina/inav2/code
+sudo git clone https://github.com/dhruv-meshram/mcp-network-assistant.git /opt/ina/inav2
+cd /opt/ina/inav2
 
 # Setup root-owned Python virtual environment
 sudo chown -R root:root /opt/ina
@@ -44,7 +44,7 @@ sudo /opt/ina/venv/bin/pip install -r requirements.txt
 
 ### Step 2: Access Point Configuration (`hostapd`)
 ```bash
-cd /opt/ina/inav2/code
+cd /opt/ina/inav2
 sudo install -m 0600 config/hostapd/hostapd.conf.template /etc/hostapd/hostapd.conf
 sudo sed -i 's|^wpa_passphrase=.*|wpa_passphrase=MySecurePassphrase123|' /etc/hostapd/hostapd.conf
 sudo sed -i 's|^country_code=.*|country_code=IN|' /etc/hostapd/hostapd.conf
@@ -54,7 +54,7 @@ sudo sed -i 's|^#\?DAEMON_CONF=.*|DAEMON_CONF="/etc/hostapd/hostapd.conf"|' /etc
 
 ### Step 3: DHCP and DNS Server (`dnsmasq`)
 ```bash
-cd /opt/ina/inav2/code
+cd /opt/ina/inav2
 sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.bak 2>/dev/null || true
 sudo install -m 0644 config/dnsmasq/ina-ap.conf /etc/dnsmasq.d/ina-ap.conf
 sudo install -d -o root -g root -m 0755 /etc/ina
@@ -64,7 +64,7 @@ sudo dnsmasq --test --conf-file=/etc/dnsmasq.d/ina-ap.conf
 
 ### Step 4: Virtual AP Interface & NetworkManager
 ```bash
-cd /opt/ina/inav2/code
+cd /opt/ina/inav2
 # Prevent NetworkManager from managing virtual AP interface ap0
 sudo install -o root -g root -m 0644 config/NetworkManager/90-ina-unmanaged.conf /etc/NetworkManager/conf.d/90-ina-unmanaged.conf
 sudo systemctl reload NetworkManager
@@ -103,7 +103,7 @@ EOF
 
 ### Step 5: Routing, NAT Masquerade & Kernel Modules
 ```bash
-cd /opt/ina/inav2/code
+cd /opt/ina/inav2
 # Persistent IPv4 forwarding
 sudo tee /etc/sysctl.d/99-ina-router.conf >/dev/null <<'EOF'
 net.ipv4.ip_forward=1
@@ -122,7 +122,7 @@ sudo systemctl enable --now nftables.service
 
 ### Step 6: Privilege Boundary & Runtime Directories
 ```bash
-cd /opt/ina/inav2/code
+cd /opt/ina/inav2
 sudo useradd --system --create-home --shell /bin/sh ina 2>/dev/null || true
 sudo install -o root -g root -m 0755 config/scripts/ina-netctl /usr/local/sbin/ina-netctl
 sudo install -o root -g root -m 0755 config/scripts/ina-mcp    /usr/local/bin/ina-mcp
@@ -143,8 +143,8 @@ sudo systemctl enable --now ina-reconcile.service ina-expire.timer
 cat /var/lib/misc/dnsmasq.leases
 
 # Register protected devices and clients
-sudo nano /opt/ina/inav2/code/policy/devices.yaml
-sudo nano /opt/ina/inav2/code/policy/rules.yaml
+sudo nano /opt/ina/inav2/policy/devices.yaml
+sudo nano /opt/ina/inav2/policy/rules.yaml
 
 # Apply reservations, MAC-IP bindings, and reload dnsmasq
 sudo ina-netctl sync-devices
@@ -182,8 +182,8 @@ sudo chmod 0644 ~ina/ina-router.crt
 
 ### Step 1: Environment Setup
 ```bash
-git clone https://github.com/vedantb7/inav2.git
-cd inav2/code
+git clone https://github.com/dhruv-meshram/mcp-network-assistant.git
+cd mcp-network-assistant
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -279,7 +279,7 @@ table ip ina_nat {
     }
 }
 ```
-The active filtering table (`inet ina_filter`) is dynamically managed by INA (`code/config/nftables/ina-filter.nft`), containing sets:
+The active filtering table (`inet ina_filter`) is dynamically managed by INA (`config/nftables/ina-filter.nft`), containing sets:
 - `blocked_clients`: IP drop set for internet/gateway blocks.
 - `blocked_pairs`: Bidirectional pair-drop set for client-to-client blocks.
 - `mac_ip_bind`: Anti-spoofing set binding static IPs to approved hardware MAC addresses.

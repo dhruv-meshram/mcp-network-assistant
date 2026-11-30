@@ -25,7 +25,9 @@ fi
 export INA_EXECUTOR=netctl
 export INA_POLICY_AUDIT_LOG="${INA_POLICY_AUDIT_LOG:-/var/log/ina-mcp/policy_audit.jsonl}"
 
-if [ -d /opt/ina/inav2/code ]; then
+if [ -d /opt/ina/inav2/inav2 ]; then
+    cd /opt/ina/inav2
+elif [ -d /opt/ina/inav2/code ]; then
     cd /opt/ina/inav2/code
 elif [ -d /opt/ina/code ]; then
     cd /opt/ina/code

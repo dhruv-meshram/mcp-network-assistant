@@ -5,7 +5,7 @@ Logs every natural-language request made to the assistant into the ``logs/`` dir
 - ``logs/requests.jsonl``: Structured, machine-readable JSONL records containing request,
   intent, arguments, outcome, reply, and execution time.
 
-The default directory is ``code/logs/`` (or configured via ``INA_LOGS_DIR``).
+The default directory is ``logs/`` at the repository root (or configured via ``INA_LOGS_DIR``).
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ def get_logs_dir() -> Path:
         p.mkdir(parents=True, exist_ok=True)
         return p
 
-    # Primary: code/logs/ relative to this file
+    # Primary: logs/ at the repository root
     primary = Path(__file__).resolve().parent.parent / "logs"
     if primary.exists() and primary.is_dir():
         return primary
