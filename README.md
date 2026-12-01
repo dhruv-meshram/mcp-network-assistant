@@ -1,5 +1,7 @@
 # MCP Network Assistant
 
+*Course project for CS 331: Computer Networks, Indian Institute of Technology Gandhinagar.*
+
 Natural-language management for a Wi-Fi router. An operator types a request such as *"limit guest-phone to 5 Mbps"* or *"block guest-phone from the internet"*; an LLM-driven assistant turns it into a typed [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) tool call. A role-based policy engine running on the router authorizes the call, and the router enforces it in the Linux kernel with `nftables`, `tc` and `hostapd`. Every change is read back from the kernel to confirm it took effect.
 
 The reference deployment is a Raspberry Pi 5 acting as a Wi-Fi access point and NAT router.
